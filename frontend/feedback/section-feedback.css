@@ -5,3 +5,5 @@ html,body{background:#fff;color:#24356a}body #app{min-height:0}body .main{max-wi
 .main .card{background:#f7f9ff;border-color:#d9e0f5}
 .main .card-header{background:#e8eeff;border-color:#d9e0f5}
 .main .btn.secondary{border-color:#c8d3f3;color:#24356a}
+
+.hub-inner-bar{background:#e4ece5;border-color:#bfd0c7}.hub-inner-bar nav a.active{background:#194a43;border-color:#194a43}.main .card,.main .hero{border-radius:7px 22px 7px 7px}.main .card-header{border-inline-start:4px solid #b69860}

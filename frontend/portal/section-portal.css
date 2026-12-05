@@ -44,3 +44,8 @@ body[data-update-feed="classes"] .class-notice .pill{padding:5px 10px;border-rad
 body[data-update-feed="classes"] .class-notice h3{font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.2;margin:0;letter-spacing:-.025em}
 body[data-update-feed="classes"] .class-notice-copy{max-width:69ch;color:#4b3441;font-size:1rem;line-height:1.65}
 body[data-update-feed="classes"] .class-notice .button.link{min-height:44px;font-size:.95rem}
+
+body .panel,body .support-tile{border-radius:7px 22px 7px 7px}
+body .panel>.panel-head{border-radius:6px 20px 0 0}
+body .shell .sidebar{background:#e7eee8;border-color:#bfcdc3}
+body .shell .sidebar .nav-btn.active{background:#174941;border-color:#174941}

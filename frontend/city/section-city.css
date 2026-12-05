@@ -26,3 +26,5 @@ body .street-tools button:hover{background:#f0e7f1}
 .street-status a{font-weight:750}
 #panel{counter-reset:street-place}
 #panel .spot:before{counter-increment:street-place;content:counter(street-place);display:grid;place-items:center;float:left;width:24px;height:24px;margin:2px 8px 13px 0;border-radius:50%;background:#603a69;color:#fff;font-size:.75rem}
+
+body .panel,body .festival-card,body .planner-card{border-radius:7px 22px 7px 7px}.city-tabs{box-shadow:0 5px 14px #4d351014}

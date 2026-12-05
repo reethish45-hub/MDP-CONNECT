@@ -18,3 +18,17 @@ if (visitorFrame) {
   visitorFrame.addEventListener('load', resizeGuide);
   if (visitorFrame.contentDocument?.readyState === 'complete' && visitorFrame.contentWindow.location.pathname !== 'blank') resizeGuide();
 }
+
+const filmButton = document.querySelector('.film-toggle');
+if (filmButton) {
+  const film = document.querySelector('.campus-film');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function setFilmPaused(paused) {
+    film.classList.toggle('paused', paused);
+    filmButton.textContent = paused ? 'Play campus slideshow' : 'Pause campus slideshow';
+  }
+  setFilmPaused(motion.matches);
+  filmButton.hidden = false;
+  filmButton.addEventListener('click', () => setFilmPaused(!film.classList.contains('paused')));
+  motion.addEventListener('change', () => setFilmPaused(motion.matches));
+}

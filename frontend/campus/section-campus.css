@@ -62,3 +62,5 @@ main [hidden]{display:none!important}
 .campus-gallery details p{margin-bottom:4px}
 @media(max-width:740px){.landmark-layout{grid-template-columns:1fr}.landmark-list #landmark-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.diagram{aspect-ratio:1.48;min-height:285px}.campus-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.landmark-detail{grid-template-columns:1fr}.landmark-detail .landmark-visual img{max-height:185px}.diagram{min-height:245px}.map-pin-label{display:none}.landmark-pin[aria-pressed=true] .map-pin-label{display:block}.landmark-pin[data-index="0"] .map-pin-label{left:auto;right:3px;transform:none}.map-tools{right:7px;bottom:7px}.map-tools button{width:39px;height:39px}.map-key{padding:7px}.landmark-row{padding-inline:3px}}
+
+body .panel,body .card{border-radius:7px 22px 7px 7px}
