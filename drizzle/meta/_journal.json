@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796112113175,
+      "tag": "0000_mean_morgan_stark",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796112247968,
+      "tag": "0001_complaint_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796198675703,
+      "tag": "0002_expanded_mdp_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796198903900,
+      "tag": "0003_expanded_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796198903901,
+      "tag": "0004_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796198903902,
+      "tag": "0005_city",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796198903903,
+      "tag": "0006_programme_guide",
+      "breakpoints": true
+    }
+  ]
+}

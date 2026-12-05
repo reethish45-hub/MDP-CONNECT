@@ -1,0 +1,33 @@
+<nav class="hub-tabs" aria-label="Campus Map sections">
+  <button type="button" data-campus-tab="landmarks" aria-pressed="true">Landmark map</button>
+  <button type="button" data-campus-tab="facilities" aria-pressed="false">Facilities directory</button>
+  <button type="button" data-campus-tab="map" aria-pressed="false">Official campus plan</button>
+</nav>
+<section id="landmark-guide" aria-labelledby="landmark-heading">
+  <header class="guide-heading"><h2 id="landmark-heading">Explore the Lucknow campus</h2><p>Select a pin or search for a landmark to see its location, photo and directions.</p></header>
+  <div class="landmark-layout">
+    <div class="diagram-card">
+      <div class="diagram" id="landmark-diagram" role="region" aria-label="Interactive campus map" tabindex="0">
+        <div class="map-stage" id="campus-stage"><canvas width="1440" height="900" aria-hidden="true"></canvas></div>
+        <div class="map-tools" aria-label="Map view controls">
+          <button type="button" id="campus-fit" aria-label="Reset map view" title="Reset map view">⌖</button>
+          <div class="zoom-tools"><button type="button" id="campus-zoom-in" aria-label="Zoom in">+</button><button type="button" id="campus-zoom-out" aria-label="Zoom out">−</button></div>
+        </div>
+        <span class="map-north" aria-label="North is up">↑ N</span>
+      </div>
+      <div class="map-key"><span id="campus-zoom-status" aria-live="polite">100%</span><span>Zoom in to pan · Approximate locations from the official campus plan</span></div>
+      <div id="landmark-detail" class="landmark-detail" aria-live="polite"></div>
+    </div>
+    <section class="landmark-list" aria-label="Campus landmarks">
+      <label for="landmark-search">Find a landmark</label>
+      <input type="search" id="landmark-search" placeholder="Guest house, library, health…">
+      <div id="landmark-buttons"></div>
+      <p id="landmark-empty" hidden role="status">No matching landmarks.</p>
+    </section>
+  </div>
+  <section class="campus-gallery" aria-labelledby="campus-gallery-title" id="campus-gallery">
+    <h2 id="campus-gallery-title">All eight landmarks</h2>
+    <div class="campus-photos" id="campus-photos"></div>
+    <details><summary>Photo credits and map source</summary><div id="campus-credits"></div></details>
+  </section>
+</section>

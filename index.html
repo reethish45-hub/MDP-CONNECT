@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="The IIM Lucknow management development programme hub for guests and MDP officers.">
+  <title>IIM Lucknow | MDP Hub</title>
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="/visitor.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="login" id="login">
+    <section class="intro" aria-labelledby="welcome">
+      <div class="intro-graphic" aria-hidden="true"></div>
+      <div class="intro-spark" aria-hidden="true">✳</div>
+      <div class="signin-masthead">
+        <div class="brand"><span class="brand-mark" data-icon="building"></span><span>IIM Lucknow<small>Management Development Programmes</small></span></div>
+        <figure class="signin-campus">
+          <img src="/photos/academic-block.jpg" alt="Red-brick Academic Block I at IIM Lucknow" fetchpriority="high">
+          <figcaption><a href="https://commons.wikimedia.org/wiki/File:Academic_block_I_of_IIM_Lucknow.jpg" target="_blank" rel="noopener">Academic Block I · Anbu121</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · cropped</figcaption>
+        </figure>
+      </div>
+      <div class="intro-copy">
+        <p class="eyebrow">IIM Lucknow MDP Hub</p>
+        <h1 id="welcome">Your programme <span>workspace.</span></h1>
+        <p>Sign in to use the MDP Portal and Feedback &amp; Support.</p>
+        <ul class="intro-list">
+          <li><span data-icon="calendar"></span> Programme schedule</li>
+          <li><span data-icon="support"></span> Feedback &amp; Support</li>
+        </ul>
+      </div>
+      <p class="login-note"><a href="/" style="font-weight:750">Back to the public visitor guides</a></p>
+    </section>
+    <main class="entry" id="main-content">
+      <div class="login-card">
+        <div class="role-tabs" aria-label="Choose account type">
+          <button type="button" data-role="guest" aria-pressed="true">Guest</button>
+          <button type="button" data-role="officer" aria-pressed="false">MDP Officer</button>
+        </div>
+        <p class="eyebrow" id="login-label">Guest access</p>
+        <h2>Sign in to your programme</h2>
+        <p class="text-muted" id="login-guidance">Enter your Participant ID or Guest ID and password.</p>
+        <form id="login-form">
+          <label class="field"><span id="id-label">Participant or Guest ID</span><input name="id" required autocomplete="username" maxlength="100"></label>
+          <label class="field">Password<input type="password" name="password" required autocomplete="current-password" maxlength="128"></label>
+          <button class="btn" type="submit">Sign in</button>
+          <p class="status" id="login-status" role="status" hidden></p>
+        </form>
+        <details class="demo" id="demo-info" hidden>
+          <summary>Try a sample account</summary>
+          <p id="demo-copy"></p>
+          <button class="btn secondary" id="demo-open" type="button">Open guest preview</button>
+        </details>
+      </div>
+    </main>
+  </div>
+  <div class="workspace" id="workspace" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark brand-campus"><img src="/photos/academic-block.jpg" alt="Academic Block I" title="Academic Block I at IIM Lucknow"></span><span>IIM Lucknow<small>MDP Hub</small></span></div>
+      <button class="btn secondary menu-close" type="button">Close menu</button>
+      <nav class="nav-main" aria-label="Main navigation">
+        <a href="#today" data-page="today"><span data-icon="clock"></span>Today at IIM Lucknow</a>
+        <a href="#portal" data-page="portal"><span data-icon="calendar"></span>MDP Portal</a>
+        <a href="#programme" data-page="programme"><span data-icon="book"></span>My Programme</a>
+        <a href="#stay" data-page="stay"><span data-icon="building"></span>My Stay</a>
+        <a href="#class-updates" data-page="class-updates"><span data-icon="calendar"></span>Class updates</a>
+        <a href="#activity-updates" data-page="activity-updates"><span data-icon="compass"></span>Trips &amp; activities</a>
+        <a href="#support" data-page="support"><span data-icon="support"></span>Feedback &amp; Support</a>
+      </nav>
+      <div class="profile">
+        <div><strong id="profile-role"></strong><small id="profile-id"></small></div>
+        <small id="preview-status" hidden>Sample workspace · Read-only</small>
+        <small class="campus-credit"><a href="https://commons.wikimedia.org/wiki/File:Academic_block_I_of_IIM_Lucknow.jpg" target="_blank" rel="noopener">Campus photo by Anbu121</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · cropped</small>
+        <button class="btn secondary" id="sign-out" type="button">Sign out</button>
+      </div>
+    </aside>
+    <main class="workarea" id="workarea" data-page="portal" tabindex="-1">
+      <div class="topbar"><button class="btn secondary menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><span id="breadcrumb">MDP Portal</span></div>
+      <section class="surface" id="surface" aria-live="polite"></section>
+    </main>
+  </div>
+  <template id="workspace-guide-cards">%%VISITOR_CARDS%%</template>
+</body>
+</html>

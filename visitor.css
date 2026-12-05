@@ -1,0 +1,43 @@
+.visitor{--visitor-accent:#4e318c;color:#2c2240;background:#f8f5fb}
+.visitor.campus-guide{--visitor-accent:#216851;background:#edf7f1}
+.visitor.city-guide{--visitor-accent:#89520d;background:#fff8ea}
+.visitor-width{width:min(1200px,calc(100% - 56px));margin-inline:auto}
+.visitor-header{background:#fff;border-bottom:1px solid #e7dfea}
+.visitor-bar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.visitor-bar .brand{text-decoration:none;flex:none}
+.visitor-bar .brand-mark{font-size:.75rem;letter-spacing:.08em}
+.visitor-bar .brand small{color:#655674}
+.visitor-bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.visitor-bar nav a:not(.btn){padding:9px 12px;text-decoration:none;font-weight:750;border-radius:9px}
+.visitor-bar nav a:not(.btn):hover,.visitor-bar nav a[aria-current=page]{color:var(--visitor-accent);background:#f4f1f7}
+.visitor .visitor-signin{background:#4e318c;color:white;border-radius:10px;white-space:nowrap}
+.visitor-main{display:grid;gap:19px;padding-block:30px 10px}
+.visitor-hero{border-radius:24px;overflow:hidden}
+.visitor-hero h1{font-size:clamp(2.55rem,6.4vw,5.45rem);line-height:1.01;letter-spacing:-.07em;margin:8px 0 12px}
+.visitor-hero p{max-width:52ch;font-size:1.05rem}
+.visitor-hero .eyebrow{font-size:.78rem;color:#f3d992}
+.visitor-home-hero{display:grid;grid-template-columns:1.2fr 1fr;background:radial-gradient(ellipse at 55% 100%,#61326f,transparent 72%),#291d45;color:#fff}
+.visitor-home-hero>div{padding:clamp(23px,3.2vw,37px) clamp(22px,4.4vw,59px);display:grid;align-content:center}
+.visitor-home-hero p:not(.eyebrow){color:#efe5f6}
+.visitor-home-hero img{display:block;width:100%;height:100%;max-height:328px;object-fit:cover;min-height:260px}
+.visitor-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.visitor-card{display:grid;grid-template-columns:minmax(112px,34%) 1fr;overflow:hidden;border-radius:18px;text-decoration:none;border:1px solid #d9e7df;background:#edf7f1;color:#1a493b}
+.visitor-city-card{background:#fff3da;color:#623c15;border-color:#efdeb9}
+.visitor-card:hover{box-shadow:0 5px 14px #4431501b}
+.visitor-card>img{width:100%;height:100%;min-height:154px;object-fit:cover}
+.visitor-card>span{display:grid;align-content:center;gap:7px;padding:14px 16px}
+.visitor-card strong{font-size:clamp(1.2rem,2.5vw,1.7rem);letter-spacing:-.04em}
+.visitor-card small{font-size:.94rem;line-height:1.38}
+.visitor-card .card-action{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.visitor-credits{font-size:.83rem;color:#655674}
+.visitor-credits summary{width:fit-content;cursor:pointer}
+.visitor-account{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #e1d6ea;background:#f0e7f8;border-radius:16px;padding:17px 19px}
+.visitor-account h2{font-size:1.32rem;margin-bottom:4px}
+.visitor-account p{color:#554765}
+.visitor-guide-hero{background:linear-gradient(120deg,#ccebd9,#e2f5ea);color:#164635;padding:26px clamp(20px,4vw,45px)}
+.city-guide .visitor-guide-hero{background:linear-gradient(120deg,#ffe4a9,#fff2d6);color:#613c18}
+.visitor-guide-hero h1{font-size:clamp(2.4rem,5.3vw,4.35rem)}
+.visitor-guide-hero .eyebrow{color:var(--visitor-accent)}
+.visitor-frame{width:100%;min-height:340px;border:1px solid #dedfe0;background:white;border-radius:17px}
+.visitor-footer{display:flex;justify-content:space-between;gap:8px;padding-block:18px;color:#5c5167;font-size:.91rem}
+@media(max-width:680px){.visitor-width{width:calc(100% - 26px)}.visitor-bar{padding-block:9px;align-items:flex-start;gap:8px}.visitor-bar nav{justify-content:flex-end}.visitor-bar nav a:not(.btn){padding:6px;font-size:.86rem}.visitor-bar .brand small{display:none}.visitor-bar .brand-mark{width:34px;height:34px}.visitor-main{padding-top:14px;gap:13px}.visitor-home-hero,.visitor-cards{grid-template-columns:1fr}.visitor-home-hero img{min-height:0;max-height:187px}.visitor-account{align-items:flex-start;flex-direction:column}.visitor-card>img{min-height:140px}.visitor-card>span{padding:12px}}

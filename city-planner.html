@@ -1,0 +1,46 @@
+<main id="faculty" hidden>
+  <div class="planner-head">
+    <div><p class="tag">MDP OFFICE</p><h2>Plan a city visit</h2><p>Set a meeting point, confirm timings, and arrange stops in visiting order.</p></div>
+    <button type="button" id="load-example">Load an example</button>
+  </div>
+  <div class="planner-layout">
+    <form id="plan" class="planner-card">
+      <h3>Visit details</h3>
+      <label>Visit title<input name="title" required maxlength="180" placeholder="Lucknow heritage walk"></label>
+      <div class="planner-fields">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Meeting time (IST)<input name="time" type="time" required></label>
+        <label>Expected return (IST)<input name="end" type="time" required></label>
+        <label>Meeting point<input name="meeting" required maxlength="180" placeholder="Chanakya Guest House reception"></label>
+        <label>Transport<input name="transport" required maxlength="180" placeholder="Campus bus"></label>
+        <label>Coordinator or contact (optional)<input name="contact" maxlength="180" placeholder="MDP Office or extension"></label>
+      </div>
+      <label>Notes for guests (optional)<textarea name="notes" maxlength="1200" placeholder="What to bring, walking conditions, or ticket information"></textarea></label>
+      <h3>Itinerary stops</h3>
+      <div class="stop-inputs">
+        <label>Destination<select id="stop"></select></label>
+        <label>Stop time (optional)<input id="stop-time" type="time"></label>
+        <label>Stop note (optional)<input id="stop-note" maxlength="200" placeholder="Meet at the entrance"></label>
+        <button type="button" id="addstop">Add stop</button>
+      </div>
+      <ol id="stops" class="planner-stops" aria-label="Stops in visiting order"></ol>
+      <div class="planner-actions"><button type="submit" id="publish-visit">Publish city visit</button><button type="button" id="clear-plan">Clear planner</button></div>
+    </form>
+    <div class="planner-side">
+      <section class="planner-card"><p class="tag">GUEST VIEW</p><h3>Itinerary preview</h3><div id="visit-preview"></div></section>
+      <section class="planner-card"><h3>Published visits</h3><div id="plans"></div></section>
+    </div>
+  </div>
+  <details class="planner-card manage-destinations">
+    <summary>Manage city destinations</summary>
+    <form id="add">
+      <label>Name<input name="name" required maxlength="180"></label>
+      <label>Category<select name="cat"><option>Places</option><option>Foods</option><option>Shops</option><option>Transport</option><option>Festivals</option></select></label>
+      <div class="planner-fields"><label>Latitude<input name="lat" type="number" step="any" min="-90" max="90"></label><label>Longitude<input name="lng" type="number" step="any" min="-180" max="180"></label></div>
+      <label>Description<textarea name="desc" required maxlength="1800"></textarea></label>
+      <label>Festival date (if applicable)<input name="date" type="date"></label>
+      <button type="submit">Add destination</button>
+    </form>
+    <div id="manage"></div>
+  </details>
+</main>

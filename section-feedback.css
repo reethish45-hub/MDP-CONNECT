@@ -1,0 +1,7 @@
+html,body{background:#fff;color:#24356a}body #app{min-height:0}body .main{max-width:100%;padding:18px;margin:0;min-height:0}.hub-inner-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#edf1ff;border-bottom:1px solid #d9e0f5}.hub-inner-bar nav{display:flex;gap:8px;flex-wrap:wrap}.hub-inner-bar nav a{padding:9px 13px;min-height:42px;display:flex;align-items:center;border:1px solid #d9e0f5;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;color:#26366a;background:#fff}.hub-inner-bar nav a:hover{background:#e3eaff}.hub-inner-bar nav a.active{background:#3d52a0;border-color:#3d52a0;color:white}.hub-inner-bar .header-actions{display:flex;align-items:center;gap:8px}.hub-inner-bar .account-button,.hub-inner-bar .notification-button{min-width:42px;min-height:42px}.main h1,.main h2,.main h3{color:#24356a}.main .btn:not(.secondary){background:#3e54a3;color:#fff}
+.main .hero h2,.main .hero h3{color:#fff8ef}
+.main .hero{background:linear-gradient(118deg,#213361,#3d54a1)}
+.main .hero p{color:#e7edff}
+.main .card{background:#f7f9ff;border-color:#d9e0f5}
+.main .card-header{background:#e8eeff;border-color:#d9e0f5}
+.main .btn.secondary{border-color:#c8d3f3;color:#24356a}
