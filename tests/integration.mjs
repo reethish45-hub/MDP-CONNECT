@@ -9,7 +9,7 @@ const {default: worker} = await import(new URL('dist/server/index.js', project))
 function database() {
   const db = new DatabaseSync(':memory:');
   db.exec('PRAGMA foreign_keys=ON');
-  const migrations = new URL('drizzle/', project);
+  const migrations = new URL('backend/drizzle/', project);
   const journal = JSON.parse(readFileSync(new URL('meta/_journal.json', migrations), 'utf8'));
   for (const { tag } of journal.entries) db.exec(readFileSync(new URL(tag + '.sql', migrations), 'utf8'));
   return {
