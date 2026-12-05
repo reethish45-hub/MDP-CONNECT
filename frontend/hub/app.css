@@ -44,11 +44,11 @@
 .dashboard-masthead::after{display:none}
 .dashboard-masthead-copy{display:grid;gap:12px;min-width:0}
 .dashboard-masthead .eyebrow{color:#fff;font-size:.8rem;opacity:.88}
-.dashboard-masthead h1{font:600 clamp(2.5rem,5.6vw,5.1rem)/1.02 Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
+.dashboard-masthead h1{font:600 clamp(2.5rem,5.6vw,5.1rem)/1.02 Inter,'Segoe UI',sans-serif;letter-spacing:-.055em;text-wrap:balance}
 .dashboard-masthead-copy>p:last-child{font-size:clamp(1rem,1.55vw,1.15rem);color:#fff;max-width:53ch}
 .dashboard-masthead-symbol{display:grid;place-items:center;width:clamp(88px,13vw,158px);aspect-ratio:1;border:1px solid #ffffff57;border-radius:34%;background:#ffffff12;transform:rotate(-8deg)}
 .dashboard-masthead-symbol svg{width:48%;fill:none;stroke:#fff;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
-.workarea:is([data-page=today],[data-page=programme],[data-page=stay]) .programme-tools .panel h2{font:600 clamp(1.55rem,3.3vw,2.2rem)/1.12 Georgia,serif;letter-spacing:-.035em}
+.workarea:is([data-page=today],[data-page=programme],[data-page=stay]) .programme-tools .panel h2{font:600 clamp(1.55rem,3.3vw,2.2rem)/1.12 Inter,'Segoe UI',sans-serif;letter-spacing:-.035em}
 .workarea:is([data-page=today],[data-page=programme],[data-page=stay]) .programme-tools .panel{gap:16px}
 .programme-tools :is(.today-grid,.stay-travel-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
 .programme-tools .next-class{background:var(--deep);color:#fff;border-color:var(--card-edge)}
@@ -84,3 +84,17 @@
 .stay-travel-step h3{margin-bottom:14px;font-size:1.3rem}
 @media(max-width:700px){.dashboard-masthead{min-height:185px}.dashboard-masthead-symbol{width:68px}.programme-tools .programme-day{grid-template-columns:1fr}.programme-day-heading{grid-template-columns:auto auto;justify-content:start;align-items:baseline;gap:10px}}
 @media(max-width:430px){.dashboard-masthead{grid-template-columns:1fr}.dashboard-masthead-symbol{display:none}.session-row{grid-template-columns:auto minmax(0,1fr);gap:8px}.session-row>.session-category{grid-column:2}.session-time strong{font-size:1.12rem}}
+
+.dashboard-masthead{background-image:linear-gradient(98deg,var(--deep) 15%,color-mix(in srgb,var(--deep) 94%,transparent) 45%,color-mix(in srgb,var(--deep) 64%,transparent)),url('/photos/academic-block.jpg');background-position:center,center 46%;background-size:cover}
+.dashboard-masthead-symbol{background:linear-gradient(145deg,#ffffff35,#ffffff0c);box-shadow:inset 1px 1px 0 #ffffff70,0 14px 32px #0c11234d;backdrop-filter:blur(5px)}
+.programme-tools .meal-panel{background:linear-gradient(135deg,#fff,var(--canvas));border-inline-start:4px solid var(--card-edge)}
+@media(prefers-reduced-motion:no-preference){
+  .dashboard-masthead-symbol{animation:campus-emblem-in .8s ease-out both}
+  .visitor-card,.visitor-home-hero img,.programme-tools .btn,.nav-main a{transition:transform .25s ease,box-shadow .25s ease}
+  @keyframes campus-emblem-in{from{transform:perspective(550px) rotateY(-38deg) rotate(-10deg);opacity:.4}to{transform:perspective(550px) rotateY(0) rotate(-8deg);opacity:1}}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .visitor-card:hover{transform:perspective(850px) translateY(-4px) rotateX(2deg);box-shadow:0 14px 28px #30244420}
+  .programme-tools .btn:hover,.nav-main a:hover{transform:translateY(-2px)}
+  .visitor-home-hero:hover img{transform:scale(1.025)}
+}

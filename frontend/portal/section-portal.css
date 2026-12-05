@@ -33,7 +33,7 @@ body[data-update-feed] .container .button.link {color:var(--feed-accent)}
 body[data-update-feed] .panel .pill {background:var(--feed-canvas);color:var(--feed-ink)}
 
 body[data-update-feed="classes"] .panel > .panel-head{padding-block:clamp(18px,3vw,30px)}
-body[data-update-feed="classes"] .panel-head h2{font:600 clamp(1.6rem,4vw,2.45rem)/1.12 Georgia,serif!important;letter-spacing:-.035em}
+body[data-update-feed="classes"] .panel-head h2{font:600 clamp(1.6rem,4vw,2.45rem)/1.12 Inter,'Segoe UI',sans-serif!important;letter-spacing:-.035em}
 body[data-update-feed="classes"] .panel-body{padding-top:16px}
 body[data-update-feed="classes"] .class-notice{--notice-edge:#b86b89;--notice-fill:#f8e4ee;--notice-ink:#722647;display:grid;justify-items:start;gap:12px;padding:clamp(16px,3vw,26px);border-inline-start:5px solid var(--notice-edge)}
 body[data-update-feed="classes"] .class-notice[data-notice-type="cancellation"]{--notice-edge:#a33152;--notice-fill:#f9dfe6;--notice-ink:#84213f}

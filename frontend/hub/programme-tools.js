@@ -125,9 +125,16 @@ function todayView(guide, dashboard) {
     nextClass.append(element('h3', 'No upcoming classes'), paragraph('Check the full timetable for other programme events.'));
   }
   nextClass.append(link('Open the timetable', '#programme'));
-  const dining = panel('Meals today', scheduleList(meals, 'No meal times appear on today’s timetable.'));
+  const dining = panel(meals.length ? 'Meals today' : 'Dining guide');
+  if (meals.length) dining.append(scheduleList(meals));
+  else if (!guide.details.dining) dining.append(paragraph('For today’s meal times and dining venue, check with guesthouse reception or the MDP office.'));
   dining.classList.add('meal-panel');
   if (guide.details.dining) dining.append(keyValues([[guide.fields.dining, guide.details.dining]]));
+  if (!meals.length) {
+    const diningLinks = element('div', '', 'row');
+    diningLinks.append(link('My stay details', '#stay'), link('Find your way on campus', '/campus', true));
+    dining.append(diningLinks);
+  }
   const notices = panel('Latest schedule notices', items(announcements.filter(notice =>
     ['Class cancellation', 'Class rescheduled', 'Class update', 'Timing change'].includes(notice.category)).slice(0, 3),
   notice => [element('small', notice.category, 'session-category'), element('strong', notice.title), paragraph(notice.message)],
