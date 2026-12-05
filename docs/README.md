@@ -1,21 +1,30 @@
-# API documentation
+# MDP Connect API documentation and audit
 
-- `openapi.yaml` is the OpenAPI 3.1 contract for the routes discovered in the current source.
-- To render it, open [Swagger Editor](https://editor.swagger.io/) and import this file, or use Swagger UI with this file as its spec URL.
-- Authentication: sign in through `POST /api/login`, retain the `guesthouse_care_session` cookie, then send the returned `csrf` value as `X-CSRF-Token` on state-changing requests. `GET /api/session` also returns the CSRF token.
-- The API is same-origin and validates the `Origin` header for write requests. A Swagger UI instance hosted on another origin may therefore not be able to execute write operations unless it is configured and hosted appropriately.
+## Swagger UI
 
-## Audit notes (2026-12-05)
+- `openapi.json` is the canonical OpenAPI 3.1 specification. It was generated as JSON and parsed with `JSON.parse` before commit.
+- `index.html` loads Swagger UI and points it to `./openapi.json`.
+- To preview locally, serve the `docs/` directory over HTTP and open `index.html`. Opening the file directly may be blocked by browser security rules.
+- The UI uses the public Swagger UI distribution CDN. For a production documentation site, pin and self-host the Swagger UI assets rather than depending on an unpinned CDN URL.
+- Sign in with `POST /api/login`, retain the HttpOnly `guesthouse_care_session` cookie, and use the returned `csrf` value in `X-CSRF-Token` for state-changing requests. `GET /api/session` also returns the CSRF token.
+- The application enforces same-origin checks for writes. Host Swagger UI on the same origin as the API if you want its Try it out feature to execute write operations.
 
-1. **Build blocker:** `build.mjs` rewrites the portal function declaration to accept a `user` parameter, while the original function body still declares `const user`. That redeclaration is a JavaScript syntax error in the generated bundle. Fix the rewrite and add a build check before treating the integrated Worker as deployable.
-2. **Portal session integration:** the wrapper authenticates using the unified feedback session, but the portal worker still contains its own `mdp_session` cookie lookup and session-table authentication. The wrapper passes a user object, but the worker's local authentication code shadows that parameter. Align these authentication paths; otherwise the portal API may reject a valid unified session.
-3. **Participant profile updates:** `PATCH /api/participant/profile` and officer participant PATCH routes intentionally return 403. The OpenAPI file marks them as locked rather than implying they work.
-4. **Verification status:** this was a static source and migration review. The integration test source covers many role, route, and data-isolation cases, but I did not execute `npm test` against a checked-out runtime during this review.
+## Audit correction
 
-## Suggested local checks
+The earlier audit note claiming a duplicate `user` declaration and a conflicting portal session is **withdrawn**. Inspection of `build.mjs` shows that its source transformation removes the portal worker's legacy config/login/session block before injecting the authenticated user argument. The generated portal API therefore uses the unified session supplied by `portalRoute`; the alleged redeclaration is not present in the generated function. The portal integration tests in `tests/integration.mjs` exercise the shared session and role checks.
 
-```bash
-npm test
-```
+## Verified from source
 
-After fixing the portal integration, add an assertion that the generated `dist/server/index.js` parses successfully and add an integration test that exercises `/portal-api/dashboard` using the unified login cookie.
+- The feedback API authenticates through the `guesthouse_care_session` cookie and checks the CSRF token for mutations.
+- Portal requests are authenticated by the shared service before the portal worker is called. The portal worker receives a role-mapped user record.
+- City writes require an Officer session; city visit registration requires a Guest session.
+- Request and complaint updates use version checks to reject stale concurrent updates.
+- Profile PATCH endpoints deliberately return HTTP 403. They are documented as disabled and have not been opened up because the source explicitly locks those operations.
+
+## Database review
+
+The checked-in migration journal contains seven ordered SQL migrations. The schema covers authentication, users, enrolments/programmes, accommodation stays, feedback, complaints, notifications, portal schedules/announcements/tickets/messages, city documents/registrations, and programme guides. The migration files define primary keys, unique indexes, foreign keys, and supporting indexes. No live database credentials or production D1 instance were available for a live data-integrity check.
+
+## Test status
+
+The repository's `npm test` script builds the Worker and runs `tests/integration.mjs`. A CI workflow has been added to run that command on pushes and pull requests. Do not describe the application as production-verified until the workflow has completed successfully and the deployment environment has been smoke-tested.
