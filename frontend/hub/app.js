@@ -121,6 +121,20 @@ function showPage(focus = false) {
     illustration.setAttribute('aria-hidden', 'true');
     illustration.innerHTML = '<svg viewBox="0 0 24 24">' + icons[sectionIcon] + '</svg>';
     heading.append(copy, illustration);
+    const photo = {
+      programme: ['mdp-centre', 'MDP Centre', 'MDP_centre_of_IIM_Lucknow.jpg', 'Anbu121 · CC BY-SA 3.0'],
+      stay: ['gyanodaya', 'Gyanodaya Library', 'Gyanodaya.JPG', 'Mrc iiml · public domain']
+    }[page];
+    if (photo) {
+      heading.style.setProperty('--campus-photo', "url('/photos/" + photo[0] + ".jpg')");
+      const credit = document.createElement('a');
+      credit.className = 'masthead-photo-credit';
+      credit.href = 'https://commons.wikimedia.org/wiki/File:' + photo[2];
+      credit.target = '_blank';
+      credit.rel = 'noopener';
+      credit.textContent = photo[1] + ' · ' + photo[3] + ' · cropped';
+      heading.append(credit);
+    }
   } else {
     heading.append(label, title, description);
   }

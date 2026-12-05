@@ -85,7 +85,7 @@
 @media(max-width:700px){.dashboard-masthead{min-height:185px}.dashboard-masthead-symbol{width:68px}.programme-tools .programme-day{grid-template-columns:1fr}.programme-day-heading{grid-template-columns:auto auto;justify-content:start;align-items:baseline;gap:10px}}
 @media(max-width:430px){.dashboard-masthead{grid-template-columns:1fr}.dashboard-masthead-symbol{display:none}.session-row{grid-template-columns:auto minmax(0,1fr);gap:8px}.session-row>.session-category{grid-column:2}.session-time strong{font-size:1.12rem}}
 
-.dashboard-masthead{background-image:linear-gradient(98deg,var(--deep) 15%,color-mix(in srgb,var(--deep) 94%,transparent) 45%,color-mix(in srgb,var(--deep) 64%,transparent)),url('/photos/academic-block.jpg');background-position:center,center 46%;background-size:cover}
+.dashboard-masthead{background-image:linear-gradient(98deg,var(--deep) 15%,color-mix(in srgb,var(--deep) 94%,transparent) 45%,color-mix(in srgb,var(--deep) 64%,transparent)),var(--campus-photo,url('/photos/academic-block.jpg'));background-position:center,center 46%;background-size:cover}
 .dashboard-masthead-symbol{background:linear-gradient(145deg,#ffffff35,#ffffff0c);box-shadow:inset 1px 1px 0 #ffffff70,0 14px 32px #0c11234d;backdrop-filter:blur(5px)}
 .programme-tools .meal-panel{background:linear-gradient(135deg,#fff,var(--canvas));border-inline-start:4px solid var(--card-edge)}
 @media(prefers-reduced-motion:no-preference){
@@ -98,3 +98,5 @@
   .programme-tools .btn:hover,.nav-main a:hover{transform:translateY(-2px)}
   .visitor-home-hero:hover img{transform:scale(1.025)}
 }
+
+.dashboard-masthead:has(.masthead-photo-credit){padding-bottom:46px}.masthead-photo-credit{position:absolute;bottom:7px;right:12px;padding:3px 8px;border-radius:5px;background:#161c24ce;color:white;font-size:.75rem}
