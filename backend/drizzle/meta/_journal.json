@@ -50,6 +50,13 @@
       "when": 1796198903903,
       "tag": "0006_programme_guide",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796198903904,
+      "tag": "0007_feedback_rating_scale",
+      "breakpoints": true
     }
   ]
 }

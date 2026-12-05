@@ -186,6 +186,13 @@ if (process.argv.includes('--preview')) {
   await guest('/portal-api/announcements', {title:'Disallowed',category:'Class cancellation',message:'Guests may not post'}, 403);
   await guest('/api/officer/state', undefined, 403);
   const state = await guest('/api/participant/state');
+  const survey = state.enrolment.surveys.academics;
+  const rating = {area:'academics', survey_version:state.enrolment.survey_version, rating_scale:10, overall:10, ratings:survey.questions.map(()=>9)};
+  await guest('/api/participant/feedback', {...rating, overall:11}, 422);
+  await guest('/api/participant/feedback', rating, 201);
+  const saved = (await officer('/api/officer/state')).feedback.find(entry=>entry.area==='academics' && entry.rating_scale===10);
+  assert.equal(saved.overall,10);
+  assert.deepEqual(saved.ratings,rating.ratings);
   assert.ok(state.areas.length >= 4);
   assert.equal(state.stay.guest_id, 'GH2401');
   const support = { area: 'accommodation', issue: 'Room cleaning needed', location: 'Guesthouse reception', priority: 'Normal', details: 'Test request' };

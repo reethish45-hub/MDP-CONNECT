@@ -28,3 +28,11 @@ button.desk-choice.desk-help{background:linear-gradient(130deg,#513752,#78485d)}
 .guest-service .page-heading,.officer-service .page-heading{padding:20px;border-inline-start:5px solid #b99b60;background:#e6eee8;border-radius:6px 20px 6px 6px}.officer-service .page-heading{background:#e2ebef}
 .main .request-card{border-inline-start:4px solid #719e8d;border-radius:8px 16px 8px 8px}.main .mood-button.selected{outline:2px solid #245746;background:#e5f0e8}.main .wizard-actions{border-top:1px solid #d6e1d9}.main .progress-bar{accent-color:#245746}
 @media(max-width:480px){.desk-metrics{gap:6px}.desk-metrics dt{font-size:.85rem}.desk-choice{min-height:145px}}
+
+.guest-service .mood-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.guest-service .mood-button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:106px;padding:10px 4px;border:1px solid #cedbd5;border-radius:14px;background:#fff;color:#213c36}
+.guest-service .mood-button .face{font-size:2rem;line-height:1.25}.guest-service .mood-button .mood-number{font-size:.9rem;font-weight:750;color:#365349}
+.guest-service .mood-button:nth-child(-n+3){background:#fff0ee}.guest-service .mood-button:nth-child(n+4):nth-child(-n+6){background:#fff6dd}.guest-service .mood-button:nth-child(n+7){background:#e8f5ec}
+.guest-service .mood-button[aria-pressed=true]{outline:3px solid #245746;outline-offset:1px;box-shadow:0 4px 14px #15393025}
+@media(max-width:550px){.guest-service .mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guest-service .mood-button{min-height:72px;grid-template-columns:auto 1fr;text-align:left;column-gap:6px}.guest-service .mood-button .face{grid-row:span 2}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.guest-service .mood-button:hover{transform:translateY(-3px)}}
