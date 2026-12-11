@@ -12,7 +12,7 @@ async function derivePassword(password, salt) {
     ['deriveBits']
   );
   const bits = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 },
+    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 },
     key,
     256
   );
