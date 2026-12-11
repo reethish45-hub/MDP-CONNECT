@@ -4,12 +4,24 @@ const demoLogins = new Set(seedData.users.map(user => user.login.toLowerCase()))
 const liveDatabases = new WeakSet();
 const initializedDatabases = new WeakSet();
 async function derivePassword(password, salt) {
-  return mdpHashing.pbkdf2Async(mdpHashing.sha256, password, salt, { c: 600000, dkLen: 32, asyncTick: 10 });
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(password),
+    'PBKDF2',
+    false,
+    ['deriveBits']
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 },
+    key,
+    256
+  );
+  return new Uint8Array(bits);
 }
 async function bootstrapOfficer(db, env) {
   const email = env.MDP_OFFICER_EMAIL?.trim().toLowerCase();
   const password = env.MDP_OFFICER_PASSWORD;
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || demoLogins.has(email) || !password || password.length < 16 || password.length > 128) return;
+  if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || demoLogins.has(email) || !password || password.length < 16 || password.length > 128) return;
   if (await first(db, 'SELECT id FROM users WHERE lower(login)=?', email)) return;
   await run(db, "INSERT OR IGNORE INTO users(id,login,name,role,password_hash) VALUES (?,?,?,'Officer',?)", Date.now(), email, 'MDP Office', await hashPassword(password));
 }
