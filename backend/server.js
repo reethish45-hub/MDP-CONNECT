@@ -126,7 +126,9 @@ export default {
       if (path === '/api/hub/config' && req.method === 'GET') return service.json({ preview: env.MDP_PREVIEW !== 'off' }, 200, { 'Cache-Control': 'no-store' });
       const protectedMutation = !['GET', 'HEAD', 'OPTIONS'].includes(req.method) &&
         (path.startsWith('/portal-api/') || (path.startsWith('/api/') && !['/api/login', '/api/logout'].includes(path)));
-      if (protectedMutation && env.MDP_PREVIEW !== 'off' && env.MDP_PREVIEW_MUTATIONS !== 'on') {
+      // Preview mode may display demo data, but authenticated participants and officers can submit changes by default.
+      // Set MDP_PREVIEW_MUTATIONS='off' only when an intentionally read-only demo is required.
+      if (protectedMutation && env.MDP_PREVIEW_MUTATIONS === 'off') {
         return service.json({ detail: 'This sample workspace is read-only.' }, 403, { 'Cache-Control': 'no-store' });
       }
       if (path.startsWith('/api/city')) return await cityRoute(req, env, url);
